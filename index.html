@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aniamted Login Bar</title>
+    <style>
+        body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#050510;
+  font-family:"Segoe UI",sans-serif;
+  color:#fff;
+}
+
+.ring{
+  position:relative;
+  padding:4px;
+  border-radius:16px;
+  overflow:hidden;
+}
+.ring::before{
+  content:"";
+  position:absolute;
+  inset:-50%;
+  background:conic-gradient(from var(--a,0deg),#0ff,#7f00ff,#ff0099,#0ff);
+  animation:spin 6s linear infinite;
+}
+@keyframes spin{
+  to{--a:360deg;}
+}
+
+.bar{
+  position:relative;
+  background:#111118;
+  padding:30px 40px;
+  border-radius:12px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  z-index:1;
+  min-width:280px;
+}
+
+.bar label{
+  font-size:0.9rem;
+  font-weight:600;
+  margin-bottom:4px;
+  color:#0ff;
+  display:block;
+}
+
+.login-input{
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:#1a1a25;
+  color:#fff;
+  font-size:1rem;
+  outline:none;
+  transition:0.3s;
+}
+.login-input:focus{
+  box-shadow:0 0 10px #0ff,0 0 20px #7f00ff inset;
+}
+
+.login-button{
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:linear-gradient(90deg,#0ff,#7f00ff,#ff0099);
+  background-size:300% 300%;
+  color:#000;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+  animation:glow 4s ease infinite;
+}
+@keyframes glow{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+.login-button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 12px #0ff,0 0 24px #7f00ff;
+}
+.ah{
+    margin:0  0  0 110px;
+    color: #0ff;
+    
+}
+
+
+    </style>
+</head>
+<body>
+    <form action="#" class="ring">
+        <div class="bar">
+            <span class="ah">Login</span>
+            <label for="Username"class="vh">Username</label>
+            <input type="text" class="login-input"name="Username"placeholder="Enter username..."required>
+
+            <label for="password" class="vh">password</label>
+            <input type="password" class="login-input"name="password"placeholder="Enter password...."required>
+
+            <button class="login-button"type="submit">Log in</button>
+        </div>
+    </form>
+</body>
+</html>
